@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Products – TNG Nutrition</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      padding:0;
+    }
+    h1 {
+      text-align:center;
+      font-size:50px;
+      margin:20px 0;
+    }
+    .products-container {
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      justify-content:center;
+      padding:20px;
+    }
+    .product-card {
+      text-align:center;
+      width:260px;
+      border:1px solid #ccc;
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1);
+      background:#fff;
+    }
+    .product-card img {
+      width:100%;
+      border-radius:10px;
+    }
+    .product-card h2 {
+      font-size:20px;
+      margin:10px 0 5px;
+    }
+    .product-card p {
+      font-size:18px;
+      color:green;
+      font-weight:bold;
+    }
+    button {
+      font-size:16px;
+      background-color:pink;
+      padding:8px 18px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    button:hover {
+      background-color:hotpink;
+      color:white;
+    }
+    .btn {
+      font-size:20px;
+      background-color:pink;
+      padding:10px 25px;
+      text-decoration:none;
+      border-radius:8px;
+      color:black;
+      display:inline-block;
+      margin-top:10px;
+    }
+    .btn:hover {
+      background-color:hotpink;
+      color:white;
+    }
+    .back {
+      text-align:center;
+      margin:40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Our Products</h1>
+
+  <div class="products-container">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <img src="C:/Users/Dell/Downloads/product4.jpeg" alt="Whey Gold">
+      <h2>MUSCLEBLAZE Whey Gold 2kg</h2>
+      <p>₹7149</p>
+      <button onclick="addToCart('MUSCLEBLAZE Whey Gold 2kg', 7149, 'C:/Users/Dell/Downloads/product4.jpeg')">Add to Cart</button>
+      <details>
+        <summary>Read More</summary>
+        <p>Premium 100% whey isolate, certified by Labdoor USA. 2 kg pack with rich milk-chocolate flavour—perfect for recovery and lean-muscle growth.</p>
+      </details>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="C:/Users/Dell/Downloads/product5.jpeg" alt="Crude Whey">
+      <h2>BigMuscles CRUDE Whey Protein 1 kg</h2>
+      <p>₹1299</p>
+      <button onclick="addToCart('BigMuscles CRUDE Whey Protein 1 kg',1299,'C:/Users/Dell/Downloads/product5.jpeg')">Add to Cart</button>
+      <details>
+        <summary>Read More</summary>
+        <p>High-quality whey blend for recovery and growth. Unflavoured, easy to mix with smoothies or recipes.</p>
+      </details>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <img src="C:/Users/Dell/Downloads/product16.jpeg" alt="Peanut Butter">
+      <h2>MyFitness Peanut Butter 1.25 kg</h2>
+      <p>₹549</p>
+      <button onclick="addToCart('MyFitness Peanut Butter 1.25 kg',549,'C:/Users/Dell/Downloads/product16.jpeg')">Add to Cart</button>
+      <details>
+        <summary>Read More</summary>
+        <p>Made from 100% roasted peanuts. Excellent source of protein, good fats and fibre—ideal for fitness diets.</p>
+      </details>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <img src="C:/Users/Dell/Downloads/product15.jpeg" alt="Flex Wheeler Mass Gainer">
+      <h2>Flex Wheeler Mass Gainer</h2>
+      <p>₹1469</p>
+      <button onclick="addToCart('Flex Wheeler Mass Gainer',1469,'C:/Users/Dell/Downloads/product15.jpeg')">Add to Cart</button>
+      <details>
+        <summary>Read More</summary>
+        <p>High-calorie formula for muscle gain; delivers protein, carbs, and micronutrients for serious bulkers.</p>
+      </details>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <img src="C:/Users/Dell/Downloads/product12.jpeg" alt="War Hammer">
+      <h2>War Hammer Pre-Workout 260 g</h2>
+      <p>₹2099</p>
+      <button onclick="addToCart('War Hammer Pre-Workout 260 g',2099,'C:/Users/Dell/Downloads/product12.jpeg')">Add to Cart</button>
+      <details>
+        <summary>Read More</summary>
+        <p>High-stim energy and focus formula with caffeine—get more out of every workout session.</p>
+      </details>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card">
+      <img src="C:/Users/Dell/Downloads/product14.jpeg" alt="BCAA MB 240g">
+      <h2>BCAA MB 240 g</h2>
+      <p>₹999</p>
+      <button onclick="addToCart('BCAA MB 240 g',999,'C:/Users/Dell/Downloads/product14.jpeg')">Add to Cart</button>
+      <details>
+        <summary>Read More</summary>
+        <p>Contains electrolytes sodium & potassium to prevent dehydration and maintain energy during workouts.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="back">
+    <a href="add.html" class="btn">🛒 View Cart</a><br>
+    <a href="index.html" class="btn">⬅ Back to Home</a>
+  </div>
+
+  <!-- ✅ Working Add-to-Cart Script -->
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+
+</body>
+</html>
